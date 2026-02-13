@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Breach Detected</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+}
+
+/* ---------------- HACK SCREEN ---------------- */
+
+#hackScreen {
+    background: black;
+    color: #00ff00;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: glitchBg 0.3s infinite alternate;
+}
+
+@keyframes glitchBg {
+    from { background-color: black; }
+    to { background-color: #050505; }
+}
+
+.hackText {
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.unhackBtn {
+    font-family: 'Press Start 2P', cursive;
+    padding: 12px 20px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ---------------- VALENTINE SCREEN ---------------- */
+
+#valentineScreen {
+    display: none;
+    background: url(https://i.pinimg.com/736x/47/ce/b5/47ceb518fc53a2e8aa9ca8cc43356cc2.jpg) no-repeat center center/cover;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.container {
+    background: rgba(255,255,255,0.9);
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+}
+
+h1 {
+    font-size: 14px;
+    color: #ffcc00;
+}
+
+.message {
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    padding: 12px 20px;
+    margin: 10px;
+    font-size: 12px;
+    background-color: #ffcc00;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#noBtn {
+    position: absolute;
+}
+
+#prizeScreen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+#prizeScreen img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* Shake effect */
+@keyframes shake {
+  0% { transform: translate(0px, 0px); }
+  25% { transform: translate(5px, -5px); }
+  50% { transform: translate(-5px, 5px); }
+  75% { transform: translate(5px, 5px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HACK SCREEN -->
+<div id="hackScreen">
+    <div class="hackText">
+        ⚠ DEVICE BREACHED ⚠ <br><br>
+        Katherine's phone has been hacked.<br><br>
+        Files compromised...<br>
+        Camera accessed...<br>
+        Heart detected... 💛
+    </div>
+    <button class="unhackBtn" onclick="unhack()">UNHACK DEVICE</button>
+</div>
+
+<!-- VALENTINE SCREEN -->
+<div id="valentineScreen">
+    <div class="container" id="mainScreen">
+        <h1>Katherine 💛<br><br>Will you be my Valentine?</h1>
+        <div class="message" id="dramaText">
+            Please choose wisely... 😭
+        </div>
+
+        <div style="position:relative; height:120px;">
+            <button onclick="sayYes()">YES 💛</button>
+            <button id="noBtn" onclick="moveNo()">NO 😢</button>
+        </div>
+    </div>
+
+    <div class="container" id="prizeScreen">
+        <h1>SHE SAID YESSS 😭💛</h1>
+        <div class="message">
+            Valentine unlocked ✨
+        </div>
+        <img src="c:\Users\Marilyn\Downloads\22937063-5c42-409f-8b3a-66c5e05f059a.jpg">
+    </div>
+</div>
+
+<script>
+function unhack() {
+    document.getElementById("hackScreen").style.display = "none";
+    document.getElementById("valentineScreen").style.display = "flex";
+}
+
+let noBtn = document.getElementById("noBtn");
+let dramaText = document.getElementById("dramaText");
+let size = 1;
+
+let messages = [
+    "Legit ba 😢",
+    "aray ku😭",
+    "bakit no ",
+    "WAGGGGGG",
+    "System error: NO not allowed 💀"
+];
+
+function moveNo() {
+    size -= 0.1;
+    if (size < 0.3) size = 0.3;
+    noBtn.style.transform = "scale(" + size + ")";
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    dramaText.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+    document.body.classList.add("shake");
+    setTimeout(() => {
+        document.body.classList.remove("shake");
+    }, 300);
+}
+
+function sayYes() {
+    document.getElementById("mainScreen").style.display = "none";
+    document.getElementById("prizeScreen").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
